@@ -1,0 +1,47 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+audit_output.txt
+
+# Generated data
+data/raw/
+data/processed/
+
+# Python test and cache files
+.pytest_cache/
+.mypy_cache/
+
+# Ignore experimental ML models
+ml/models/*
+!ml/models/residual_xgb_final.joblib
+
+# Ignore generated evaluation outputs for now
+ml/evaluation/
