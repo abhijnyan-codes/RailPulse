@@ -1,12 +1,21 @@
 
 import { useEffect, useState } from "react";
 
+// Uses Render API in production and Vite proxy locally.
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/$/, "");
+
 async function get(path, params = {}) {
   const clean = Object.fromEntries(
-    Object.entries(params).filter(([, v]) => v !== undefined && v !== "")
+    Object.entries(params).filter(
+      ([, v]) => v !== undefined && v !== ""
+    )
   );
 
-  const res = await fetch(`/api/${path}?${new URLSearchParams(clean)}`);
+  const res = await fetch(
+    `${API_BASE_URL}/api/${path}?${new URLSearchParams(clean)}`
+  );
 
   if (!res.ok) throw new Error("Request failed");
 
@@ -14,7 +23,7 @@ async function get(path, params = {}) {
 }
 
 async function post(path, body) {
-  const res = await fetch(`/api/${path}`, {
+  const res = await fetch(`${API_BASE_URL}/api/${path}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -46,10 +55,8 @@ export const api = {
   histogram: (p) => get("histogram", join(p)),
   heatmap: (p) => get("heatmap", join(p)),
 
-  // ML destination-delay prediction
   predict: (payload) => post("predict", payload),
 
-  // Prediction history
   predictionHistory: (limit = 50) =>
     get("prediction-history", { limit }),
 };
