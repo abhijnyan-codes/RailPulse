@@ -19,8 +19,24 @@ from backend.routes.prediction import router as prediction_router
 
 app = FastAPI(title="RailPulse API")
 app.include_router(prediction_router)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
-                   allow_methods=["GET", "POST"], allow_headers=["*"])
+import os
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    ALLOWED_ORIGINS.append(frontend_url.rstrip("/"))
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 CATS = ["Early", "On time (0-15)", "Minor (16-60)", "Major (61-180)", "Severe (180+)"]
 BANDS = ["On time or early", "1-15 min late", "16-60 min late", "Over 60 min late"]
